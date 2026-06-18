@@ -3,124 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EGEP 성과관리 대시보드 · 중간 성과점검 평가표</title>
+<title>EGEP 성과관리 대시보드 · 중간 성과점검 결과</title>
 <style>
   :root{
-    --green:#00847D; --green-dk:#006A64; --green-lt:#E7F2F0; --green-bd:#BFE0DC;
+    --green:#00664F; --green-dk:#004C3B; --green-lt:#E3EFEC; --green-bd:#B6D6CE;
     --gray:#B9B9B9; --gray-lt:#F4F6F5; --gray-md:#E6EAE9; --ink:#243230; --muted:#7A8784;
     --orange:#F0673C; --orange-lt:#FCE9E1;
-    --sang:#00847D; --jung:#C9A227; --ha:#F0673C;
+    --sang:#00664F; --jung:#9AA6A3; --ha:#F0673C;
     --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif;
-    color:var(--ink);background:#F7F9F8;font-size:14px;line-height:1.5}
-  a{color:inherit}
+  body{margin:0;font-family:'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Arial,sans-serif;color:var(--ink);background:#F7F9F8;font-size:14px;line-height:1.5}
   .wrap{max-width:1280px;margin:0 auto;padding:0 20px 80px}
-
-  /* header */
   header{background:#fff;border-bottom:3px solid var(--green);position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-  .hd{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .hd{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .brand b{color:var(--green-dk);font-size:18px}
   .brand .sub{color:var(--muted);font-size:12px}
   .hd .sp{flex:1}
   .ev{display:flex;align-items:center;gap:8px}
   .ev label{font-size:12px;color:var(--muted)}
-  .ev input{border:1px solid var(--gray-md);border-radius:8px;padding:7px 10px;font-size:13px;width:150px}
-  .btn{border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
-  .btn.green{background:var(--green);color:#fff}
-  .btn.green:hover{background:var(--green-dk)}
-  .btn.ghost{background:#fff;color:var(--green-dk);border:1px solid var(--green-bd)}
-  .btn.ghost:hover{background:var(--green-lt)}
+  .ev input{border:1px solid var(--gray-md);border-radius:8px;padding:7px 10px;font-size:13px;width:140px}
+  .btn{border:none;border-radius:8px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+  .btn.green{background:var(--green);color:#fff}.btn.green:hover{background:var(--green-dk)}
+  .btn.ghost{background:#fff;color:var(--green-dk);border:1px solid var(--green-bd)}.btn.ghost:hover{background:var(--green-lt)}
   .btn.warn{background:#fff;color:var(--orange);border:1px solid #f3c7b8}
-
-  /* tabs */
   .tabs{display:flex;gap:6px;margin:18px 0 6px}
   .tab{padding:9px 18px;border-radius:10px 10px 0 0;background:transparent;border:none;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
   .tab.on{background:#fff;color:var(--green-dk);box-shadow:var(--shadow)}
-
-  /* overview */
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}
   .kpi{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);border-left:4px solid var(--green)}
   .kpi .n{font-size:30px;font-weight:800;color:var(--green-dk);line-height:1}
   .kpi .l{font-size:12px;color:var(--muted);margin-top:6px}
   .kpi.or{border-left-color:var(--orange)} .kpi.or .n{color:var(--orange)}
-
   .panels{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px;margin-bottom:8px}
   .panel{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
   .panel h3{margin:0 0 12px;font-size:13px;color:var(--green-dk);font-weight:800}
   .bar-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px}
   .bar-row .lab{width:84px;color:var(--muted);flex-shrink:0}
-  .bar-track{flex:1;height:14px;background:var(--gray-lt);border-radius:7px;overflow:hidden}
-  .bar-fill{height:100%;border-radius:7px}
-  .bar-row .v{width:30px;text-align:right;font-weight:700;color:var(--ink)}
+  .bar-track{flex:1;height:14px;background:var(--gray-lt);border-radius:7px;overflow:hidden;display:flex}
+  .bar-fill{height:100%}
+  .bar-row .v{width:30px;text-align:right;font-weight:700}
   .donut-wrap{display:flex;align-items:center;gap:16px}
   .legend{font-size:12px}
   .legend div{display:flex;align-items:center;gap:6px;margin:5px 0}
   .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
-
-  /* filters */
   .filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
   .chip{padding:6px 12px;border-radius:20px;background:#fff;border:1px solid var(--gray-md);font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
   .chip.on{background:var(--green);color:#fff;border-color:var(--green)}
   .filters .search{margin-left:auto;border:1px solid var(--gray-md);border-radius:20px;padding:7px 14px;font-size:13px;width:200px}
   .note{background:var(--green-lt);border:1px solid var(--green-bd);border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--green-dk);margin:6px 0 14px}
   .note b{color:var(--orange)}
-
-  /* cluster */
   .cl-head{display:flex;align-items:center;gap:12px;margin:24px 0 12px}
   .cl-badge{background:var(--green);color:#fff;font-weight:800;font-size:13px;padding:5px 14px;border-radius:8px}
-  .cl-head .desc{font-weight:700;color:var(--ink)}
-  .cl-head .cnt{color:var(--muted);font-size:12px;margin-left:auto}
-
-  /* cards */
+  .cl-head .desc{font-weight:700}
+  .cl-head .grade-sum{margin-left:auto;font-size:12px;color:var(--muted)}
+  .cl-head .gs{font-weight:800;padding:1px 7px;border-radius:5px;margin-left:4px}
+  .gs.s{background:var(--green-lt);color:var(--green-dk)}.gs.j{background:var(--gray-lt);color:var(--muted)}.gs.h{background:var(--orange-lt);color:var(--orange)}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .card{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--green)}
+  .card.cb{border-top-color:var(--gray)} .card.ch{border-top-color:var(--orange)}
   .card .top{padding:14px 16px 10px}
   .tagline{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap}
   .tg{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:5px;background:var(--green-lt);color:var(--green-dk)}
   .tg.tr{background:var(--gray-lt);color:var(--muted)}
-  .tg.no{margin-left:auto;color:var(--gray);font-weight:700}
-  .card h4{margin:0;font-size:15px;line-height:1.35;color:var(--ink)}
+  .tg.gv{margin-left:auto;font-weight:800;padding:2px 9px}
+  .tg.gv.s{background:var(--green);color:#fff}.tg.gv.j{background:var(--gray);color:#fff}.tg.gv.h{background:var(--orange);color:#fff}
+  .card h4{margin:0;font-size:14.5px;line-height:1.35}
   .meta{font-size:11.5px;color:var(--muted);margin-top:5px}
-  .badges{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 12px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
   .bd{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--gray-lt);color:var(--ink)}
-  .bd.hot{background:#FCE9E1;color:var(--orange)}
+  .bd.hot{background:var(--orange-lt);color:var(--orange)}
   .bd.na{background:transparent;border:1px dashed var(--gray);color:var(--gray)}
-  .prog{padding:2px 16px 10px}
+  .prog{padding:2px 16px 8px}
   .pg{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:11px}
   .pg .yl{width:52px;color:var(--muted)}
   .pg .tk{flex:1;height:11px;background:var(--gray-lt);border-radius:6px;overflow:hidden}
   .pg .fi{height:100%;border-radius:6px}
-  .pg .pv{width:96px;text-align:right;color:var(--ink);font-weight:700}
-  .summary{margin:0 16px 12px;background:var(--gray-lt);border-radius:10px;padding:10px 12px;font-size:11.5px;color:#3c4a47;line-height:1.55}
-
-  /* eval */
+  .pg .pv{width:96px;text-align:right;font-weight:700}
+  .opinion{margin:0 16px 10px;background:var(--green-lt);border-radius:9px;padding:8px 11px;font-size:11px;color:var(--green-dk);border-left:3px solid var(--green)}
+  .opinion.h{background:var(--orange-lt);border-left-color:var(--orange);color:var(--orange)}
+  .opinion b{font-weight:800}
+  .summary{margin:0 16px 12px;background:var(--gray-lt);border-radius:10px;padding:9px 12px;font-size:11px;color:#3c4a47;line-height:1.5}
   .eval{margin-top:auto;border-top:1px solid var(--gray-md);padding:12px 16px 14px;background:#FBFCFC}
   .eval .et{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
   .eval .et b{font-size:12px;color:var(--green-dk)}
   .status{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:12px}
-  .status.todo{background:#FCE9E1;color:var(--orange)}
-  .status.done{background:var(--green-lt);color:var(--green-dk)}
+  .status.todo{background:var(--orange-lt);color:var(--orange)}.status.done{background:var(--green-lt);color:var(--green-dk)}
   .erow{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}
-  .erow .il{flex:1;color:var(--ink)}
+  .erow .il{flex:1}
   .erow .ref{font-size:9.5px;color:var(--gray);margin-left:2px}
   .seg{display:flex;border:1px solid var(--gray-md);border-radius:7px;overflow:hidden}
   .seg button{border:none;background:#fff;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;color:var(--muted);border-left:1px solid var(--gray-md)}
   .seg button:first-child{border-left:none}
-  .seg button.s.on{background:var(--sang);color:#fff}
-  .seg button.j.on{background:var(--jung);color:#fff}
-  .seg button.h.on{background:var(--ha);color:#fff}
+  .seg button.s.on{background:var(--sang);color:#fff}.seg button.j.on{background:var(--jung);color:#fff}.seg button.h.on{background:var(--ha);color:#fff}
   .overall{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px dashed var(--gray-md)}
   .overall .lab{font-size:12px;color:var(--muted)}
   .gbig{font-size:18px;font-weight:800;padding:1px 12px;border-radius:8px}
-  .gbig.s{background:var(--green-lt);color:var(--green-dk)}
-  .gbig.j{background:#FBF3D6;color:#9A7B12}
-  .gbig.h{background:#FCE9E1;color:var(--orange)}
-  .gbig.none{background:var(--gray-lt);color:var(--gray);font-size:13px;font-weight:700}
+  .gbig.s{background:var(--green-lt);color:var(--green-dk)}.gbig.j{background:var(--gray-lt);color:var(--muted)}.gbig.h{background:var(--orange-lt);color:var(--orange)}
+  .gbig.none{background:var(--gray-lt);color:var(--gray);font-size:12px;font-weight:700}
   .yrsel{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
   .yrsel select{flex:1;border:1px solid var(--gray-md);border-radius:7px;padding:5px 8px;font-size:12px}
-
   .foot{margin-top:30px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--gray-md);padding-top:14px}
   @media(max-width:1080px){.grid{grid-template-columns:repeat(2,1fr)}.kpis{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}}
   @media(max-width:680px){.grid{grid-template-columns:1fr}}
@@ -130,102 +112,81 @@
 <body>
 <header>
   <div class="hd">
-    <div class="brand"><b>EGEP 성과관리 대시보드</b><div class="sub">31개 연구그룹 중간 성과점검 · 평가표 (2025.12~2026.05 잠정)</div></div>
+    <div class="brand"><b>EGEP 성과관리 대시보드</b><div class="sub">31개 연구그룹 중간 성과점검 결과 (2026.5.31 기준)</div></div>
     <div class="sp"></div>
     <div class="ev"><label>평가위원</label><input id="evname" placeholder="성명 입력" oninput="saveMeta()"></div>
-    <button class="btn ghost" onclick="prefill()">연구기획팀 1차의견 채우기</button>
+    <button class="btn ghost" onclick="prefill()">연구기획팀 점검결과 채우기</button>
     <button class="btn warn" onclick="resetAll()">초기화</button>
     <button class="btn green" onclick="exportCSV()">평가표 CSV 다운로드</button>
   </div>
 </header>
-
 <div class="wrap">
   <div class="tabs">
     <button class="tab on" id="tab-dash" onclick="switchTab('dash')">성과 대시보드</button>
     <button class="tab" id="tab-eval" onclick="switchTab('eval')">평가 입력 · 평가표</button>
   </div>
-
-  <!-- ===== overview ===== -->
   <section id="view-dash">
     <div class="kpis">
-      <div class="kpi"><div class="n">31</div><div class="l">전체 연구그룹</div></div>
-      <div class="kpi"><div class="n">6</div><div class="l">유형-트랙 군집 (가·나·다 × A·B)</div></div>
-      <div class="kpi"><div class="n" id="kpi-done">0<span style="font-size:16px;color:var(--muted)">/31</span></div><div class="l">평가 완료 (위원 입력)</div></div>
-      <div class="kpi or"><div class="n" id="kpi-sang">0</div><div class="l">연구기획팀 1차 종합 '상' 그룹</div></div>
+      <div class="kpi"><div class="n">31</div><div class="l">점검 연구그룹</div></div>
+      <div class="kpi"><div class="n" id="kpi-sang">11</div><div class="l">종합 '상' (목표 초과·우수)</div></div>
+      <div class="kpi"><div class="n" id="kpi-jung">17</div><div class="l">종합 '중' (정상 추진)</div></div>
+      <div class="kpi or"><div class="n" id="kpi-ha">3</div><div class="l">종합 '하' (기반조성·보완)</div></div>
     </div>
     <div class="panels">
       <div class="panel"><h3>유형-트랙별 그룹 분포</h3><div id="dist-type"></div></div>
-      <div class="panel"><h3>연구기획팀 1차 종합등급 분포</h3><div class="donut-wrap"><div id="donut"></div><div class="legend" id="donut-leg"></div></div></div>
-      <div class="panel"><h3>계열별 분포</h3><div id="dist-series"></div></div>
+      <div class="panel"><h3>종합 평가의견 분포 (점검 결과)</h3><div class="donut-wrap"><div id="donut"></div><div class="legend" id="donut-leg"></div></div></div>
+      <div class="panel"><h3>군집별 종합등급 (상·중·하)</h3><div id="dist-cluster"></div></div>
     </div>
   </section>
-
-  <!-- ===== filters (shared) ===== -->
   <div class="filters" id="filters"></div>
-  <div class="note" id="evalnote">카드 하단에서 <b>4개 평가항목</b>을 상·중·하로 선택하면 <b>종합등급</b>이 자동 산정되고 입력값은 브라우저에 자동 저장됩니다. 평가는 <b>같은 군집(유형-트랙)</b> 안에서 상대적으로 비교하세요. <b>초빙석학 미보유(해당없음)</b> 표시는 가·나형 점검 시 유의사항이며, 다형은 초빙이 원칙적으로 해당없습니다.</div>
-
+  <div class="note" id="evalnote">각 카드의 <b>연구기획팀 점검 종합의견</b>을 참고해, 하단 <b>4개 평가항목</b>을 상·중·하로 선택하면 <b>종합등급</b>이 자동 산정·저장됩니다. 평가는 <b>같은 군집(유형-트랙)</b> 안에서 상대적으로 비교하세요. <b>초빙석학 미보유(해당없음)</b> 표시는 가·나형 점검 시 유의사항이며, 다형은 초빙이 원칙적으로 해당없습니다.</div>
   <div id="clusters"></div>
-
-  <div class="foot">EGEP 31개 연구그룹 중간 성과점검 · 연구개발기획팀 · 대외비 &nbsp;|&nbsp; 등급 기준: 상=3·중=2·하=1 평균 → 2.5↑ 상 / 1.75↑ 중 / 그 외 하 &nbsp;|&nbsp; 6개월 잠정치, 평가위원회 합의 전제</div>
+  <div class="foot">EGEP 31개 연구그룹 중간 성과점검 결과 · 연구기획팀 · 대외비 &nbsp;|&nbsp; 종합 산정: 상=3·중=2·하=1 평균 → 2.5↑ 상 / 1.75↑ 중 / 그 외 하 &nbsp;|&nbsp; 전체 종합: 상 11 · 중 17 · 하 3</div>
 </div>
-
 <script>
-const GROUPS = [{"no":1,"name":"AI 시대의 영어영문학: 인간 너머의 언어·서사·퍼포먼스","short":"영어영문학부","dept":"영어영문학부","pi":"황준호","cluster":"가-A","series":"인문","exec1":{"p":78,"a":18},"exec2":{"p":31.9,"a":100},"badges":[{"t":"논문 13건"},{"t":"과제 2건"},{"t":"국제공동 2"},{"t":"초빙 1명"}],"summary":"해외 저명학술지 게재 최우선 목표, 게재 이행률 89.7%. 중견연구 선정·HK인문3.0 신청. Chung-hye Han(Simon Fraser) 초빙 완료, 12월 국제심포지엄 예정.","grades":["상","중","중","중"]},{"no":2,"name":"AI 대전환시대의 디지털 휴머니즘 구현 사회복지 연구","short":"사회복지학과","dept":"사회복지학과","pi":"노충래","cluster":"가-A","series":"사회","exec1":{"p":98,"a":29},"exec2":{"p":23,"a":160},"badges":[{"t":"과제 17건","hot":true},{"t":"초빙 3명"},{"t":"석사17·박사7"},{"t":"초과달성","hot":true}],"summary":"중대형 17건(약 111억) 활발, SOFIA(Horizon Europe) 심사중. 초빙석학 SCI 1인당 6편(1,000%). 거의 전 지표 초과달성.","grades":["상","상","상","상"]},{"no":3,"name":"현명하고 건강한 AI·미디어 역량 강화 연구단","short":"커뮤니케이션·미디어학부","dept":"커뮤니케이션·미디어학부","pi":"임소혜","cluster":"가-A","series":"사회","exec1":{"p":86.1,"a":29},"exec2":{"p":24.2,"a":160},"badges":[{"t":"Scopus 22"},{"t":"국제공동 41%"},{"t":"초빙 2명"},{"t":"공저 3편"}],"summary":"대형과제 기반구축 단계(실적표 공란). 초빙 2명·특강 8회. 국제공동 40.9%(목표 70% 미달), 공저 3편(목표 6편). ECMIC 10월 개최 예정.","grades":["중","중","하","중"]},{"no":4,"name":"이화 ONE BEAD 경영혁신 교육연구단","short":"경영학과","dept":"경영학과","pi":"최승호","cluster":"가-A","series":"사회","exec1":{"p":92,"a":18},"exec2":{"p":7.14,"a":100},"badges":[{"t":"선정 6건(300%)","hot":true},{"t":"FWCI 0.67"},{"t":"석사 30"},{"t":"초빙 1명"}],"summary":"17건 신청·6건 선정(목표 300%). Guedhami(USC) 영입, 3년차 연구비 확보 필요. 국제논문 14편(목표 20, 70%). AACSB 재인증.","grades":["상","중","중","중"]},{"no":5,"name":"양자물질 우수연구단","short":"물리학과","dept":"물리학과","pi":"김동욱","cluster":"가-A","series":"자연","exec1":{"p":99.6,"a":72},"exec2":{"p":29.7,"a":400},"badges":[{"t":"FWCI 3.08","hot":true},{"t":"Q1 84.2%"},{"t":"국제공동 63%"},{"t":"특허 3"},{"t":"초빙 1명"}],"summary":"BP+ 선정(135억), 탑티어 플랫폼 미선정. 김지선(Oxford) 초빙·교신 4편. FWCI 3.08(목표 3.20)·CPP 29.9. 정량지표 거의 달성/초과.","grades":["상","상","상","상"]},{"no":6,"name":"ACT EWHA 화학 인재 교육연구단","short":"화학·나노과학과","dept":"화학·나노과학과","pi":"김동하","cluster":"가-A","series":"자연","exec1":{"p":99.9,"a":72},"exec2":{"p":26.4,"a":400},"badges":[{"t":"1인 논문 4.2"},{"t":"Q1 91.9%"},{"t":"특허 22","hot":true},{"t":"신청 131억"},{"t":"초빙 4명"}],"summary":"한국연구재단 4건(131억) 전건 심사중. 초빙 4명(NUS·TU Dresden·LMU). 논문·연구비·특허 우수, 인재·공저·QS 일부 미달.","grades":["상","중","상","상"]},{"no":7,"name":"E-GLOBE 사업단","short":"생명과학과","dept":"생명과학과","pi":"노태영","cluster":"가-A","series":"자연","exec1":{"p":99.5,"a":72},"exec2":{"p":18.1,"a":400},"badges":[{"t":"국제논문 13"},{"t":"상위10% 9","hot":true},{"t":"Science 게재","hot":true},{"t":"초빙 2명"}],"summary":"재생연구센터·글로컬랩 등 5건 신청·심사중. 노양균 교수 Science 게재, 상위10% 9편(초과). 질적 성과 우수.","grades":["상","상","중","상"]},{"no":8,"name":"기후에너지솔루션 교육연구단","short":"기후·에너지시스템공학과","dept":"기후·에너지시스템공학과","pi":"민배현","cluster":"가-A","series":"공학","exec1":{"p":95.6,"a":54},"exec2":{"p":23.2,"a":300},"badges":[{"t":"국제논문 23","hot":true},{"t":"FWCI 1.10"},{"t":"Top10% 54.6%"},{"t":"국제공동 1위","hot":true},{"t":"초빙 3명"}],"summary":"중대형 5건(미선정 다수·심사중). 방문교수 3명 임용. 국제논문 23편(초과), FWCI 1.10(목표 1.70). 공대 국제공동 1위, BK 신규진입 유력.","grades":["상","중","중","상"]},{"no":9,"name":"항암·면역 나노메디슨 연구센터","short":"약학과(항암면역)","dept":"약학과","pi":"김광명","cluster":"가-A","series":"자연","exec1":{"p":100,"a":72},"exec2":{"p":15.3,"a":400},"badges":[{"t":"1인 논문 7.0"},{"t":"FWCI 4.54","hot":true},{"t":"IF 9.77"},{"t":"국제공동 22%"},{"t":"초빙 2명"}],"summary":"16건 신청·다수 선정. 초빙 2명, 국제공동 11편(사업전 7배). FWCI 4.54(목표 1.8). 정량·질적·국제화 전 영역 목표 상회.","grades":["상","상","상","상"]},{"no":10,"name":"텍스트와 이미지의 융합: 미디어 전환 시대 인문학의 새 지평","short":"사학(사학+미술사학)","dept":"사학과·미술사학과","pi":"남종국","cluster":"가-B","series":"인문","exec1":{"p":94.6,"a":28.8},"exec2":{"p":35.1,"a":160},"badges":[{"t":"단독SCI 5"},{"t":"과제 54.8억"},{"t":"MOU 1"},{"t":"초빙 1명"}],"summary":"인문사회연구소 2건 등 54.8억 수행. Kazin(Georgetown) 채용, Lippit(Harvard) 합의. 단독SCI 5편(목표 11), 저서 0편. 6개월 진행중.","grades":["상","중","중","중"]},{"no":11,"name":"지능형반도체·피지컬 AI 기반 스마트팩토리 교육연구단","short":"전자전기공학전공","dept":"전자전기공학전공","pi":"지창현","cluster":"가-B","series":"공학","exec1":{"p":100,"a":45},"exec2":{"p":20.6,"a":200},"badges":[{"t":"논문 74"},{"t":"Q1 74.6%"},{"t":"선정 471억","hot":true},{"t":"특허 33"},{"t":"초빙 지연","hot":true}],"summary":"집단 19건(선정 7, 471억)·차세대네트워크AI(252억) 선정. 초빙 1·2순위 무산, 3순위 변경 진행. 논문 74편(목표 89%). 산학 15건.","grades":["상","중","상","상"]},{"no":12,"name":"AI Agent 기반 지능형 스마트시티 운영·거버넌스","short":"건축도시시스템공학과","dept":"건축도시시스템공학과","pi":"이준성","cluster":"가-B","series":"공학","exec1":{"p":99.6,"a":45},"exec2":{"p":21.7,"a":250},"badges":[{"t":"국제논문 33"},{"t":"Q1 81.8%"},{"t":"FWCI 1.08"},{"t":"초빙 3명"}],"summary":"중대형 1건(25억) 신청. 초빙 3명(Purdue·Washington·MSU) 완료, 공저 1편(목표 3). 정량 80~90% 견고. 교원창업·특허 5.","grades":["상","중","중","중"]},{"no":13,"name":"글로벌 융복합 혈관질환 제어기술 연구단 (E-VITAL)","short":"의학 B1(혈관질환)","dept":"의학과","pi":"송태진","cluster":"가-B","series":"의학","exec1":{"p":84.9,"a":45},"exec2":{"p":13.9,"a":250},"badges":[{"t":"SCI 48"},{"t":"수주 4건(조기)","hot":true},{"t":"특허 6"},{"t":"초빙 1명"}],"summary":"신청 14·수주 4(조기달성). 지선하(연세대) 초빙. SCI 48편(목표 80)·A급↑ 66%(목표 70% 근접). MOU 9+LOI 6.","grades":["상","중","중","중"]},{"no":14,"name":"기후환경건강 융합연구소 (C-HOPE)","short":"의학 B2(기후환경건강)","dept":"의학과","pi":"하은희","cluster":"가-B","series":"의학","exec1":{"p":100,"a":45},"exec2":{"p":13,"a":230},"badges":[{"t":"Lancet 투고"},{"t":"코호트 4개국"},{"t":"초빙 2명"},{"t":"기반구축"}],"summary":"7건 신청(목표 초과), 대부분 미선정/신청. 초빙 2명(미국·덴마크), Lancet Planetary Health 공동리뷰 투고. 논문 산출 전 기반구축.","grades":["중","중","중","중"]},{"no":15,"name":"고신뢰·고효율 인공지능 교육연구단","short":"사이버보안학과","dept":"사이버보안학과","pi":"황의원","cluster":"가-B","series":"공학","exec1":{"p":null,"a":null},"exec2":{"p":null,"a":null},"badges":[{"t":"논문 70","hot":true},{"t":"FWCI 1.93"},{"t":"우수 41편"},{"t":"특허 32"},{"t":"초빙 합의"}],"summary":"6건(POCUS 47.5억 등 선정, AI혁신대학원 165억 미선정). Mohaisen(UCF) 합의·NDSS 2026 출판. 국제논문 70편(목표 초과). 산학(Amazon·Apple).","grades":["상","상","상","상"]},{"no":16,"name":"AI·디지털 기술기반 지속가능한 의류산업 혁신인재 양성팀","short":"의류산업학과","dept":"의류산업학과","pi":"윤창상","cluster":"나-A","series":"예능","exec1":{"p":70.5,"a":15},"exec2":{"p":17.3,"a":80},"badges":[{"t":"수주 9건 22억","hot":true},{"t":"Q1 5편(20%)"},{"t":"국제교류 5"},{"t":"초빙 1명"}],"summary":"10건 신청·9건 수주(22.2억). Ellie Jin(NC State) 석좌초빙. Q1 게재 5편(목표 25, 20%), 특허 0건. 연구비·국제공동 우수.","grades":["상","중","중","중"]},{"no":17,"name":"글로벌 지속가능 화학공학 교육연구팀","short":"화공신소재공학과","dept":"화공신소재공학과","pi":"김우재","cluster":"나-A","series":"공학","exec1":{"p":90.4,"a":43},"exec2":{"p":48.6,"a":240},"badges":[{"t":"논문 28"},{"t":"FWCI 1.44"},{"t":"CPP 14.6"},{"t":"연구비 63.7억","hot":true},{"t":"초빙 2명"}],"summary":"3건 신규수주(17.9억), 2026 총 63.7억. 초빙 2명(UPenn·Harvard). FWCI 1.44·CPP 14.6(초과). AI 자율실험실 구축. 매우 견고.","grades":["상","상","상","상"]},{"no":18,"name":"AI 기반 환경매체별 신종 유해물질 감지·통합 대응 교육연구팀","short":"환경공학과","dept":"환경공학과","pi":"윤여민","cluster":"나-A","series":"공학","exec1":{"p":null,"a":null},"exec2":{"p":null,"a":null},"badges":[{"t":"SCI 52","hot":true},{"t":"상위15% 39"},{"t":"FWCI 국내1위","hot":true},{"t":"초빙 1명"}],"summary":"PFAS 등 다수 신청·심사중. Snyder(ES&T Water 편집장) 채용, Q1 5편(Top5% 3). SCI 52편·FWCI 국내 환경과학 1위. 초빙석학 활용 우수.","grades":["상","상","상","상"]},{"no":19,"name":"통합건강을 위한 다중모드 식품영양 연구사업단","short":"식품영양학과","dept":"식품영양학과","pi":"박윤정","cluster":"나-A","series":"자연","exec1":{"p":99.9,"a":45},"exec2":{"p":8.7,"a":180},"badges":[{"t":"SCI(E) 26"},{"t":"상위10% 120%","hot":true},{"t":"1인 6.5억","hot":true},{"t":"초빙 3명"}],"summary":"3건(1수주), 1인 수주 6.5억(목표 초과). 초빙 3명. 상위10% 9편(120%)·국제공동 5건(초과). FWCI 0.45(목표 1.2). 초과달성.","grades":["상","상","중","상"]},{"no":20,"name":"인간중심 AI 정밀간호 리더 양성 교육연구단","short":"간호학부","dept":"간호학부","pi":"강윤희","cluster":"나-A","series":"의학","exec1":{"p":100,"a":33},"exec2":{"p":35.15,"a":180},"badges":[{"t":"FWCI 3.11","hot":true},{"t":"국제논문 28"},{"t":"석사47·박사14"},{"t":"초빙 2명"}],"summary":"21건(약 200억) 진행/신청. 초빙 2명(Sydney). FWCI 3.11(초과)·상위10% 9편. 공저 0건, 당초목표 일부 미설정. 양성 규모 큼.","grades":["상","상","상","중"]},{"no":21,"name":"글로벌 AI 기반 혁신신약개발 연구단","short":"약학과 B(신약개발)","dept":"약학과","pi":"강수성","cluster":"나-B","series":"자연","exec1":{"p":85.1,"a":27},"exec2":{"p":23.9,"a":150},"badges":[{"t":"국제논문 20"},{"t":"FWCI 0.74"},{"t":"국제교류 22건"},{"t":"선정 12.6억"},{"t":"초빙 2명"}],"summary":"멀티에이전트 AI신약(177억) 미선정, 해양나노머신(12.6억) 선정. 초빙 2명·오사카대 MOU. 국제논문 20편(목표 63), FWCI 0.74. 진행중.","grades":["상","중","중","중"]},{"no":22,"name":"이화 브리지 사업단 (뇌과학 융합)","short":"뇌·인지과학","dept":"뇌·인지과학부","pi":"류인균 등","cluster":"나-B","series":"자연","exec1":{"p":null,"a":null},"exec2":{"p":null,"a":null},"badges":[{"t":"논문 28(SCI18)"},{"t":"국제공동 3"},{"t":"석학SCI 5","hot":true},{"t":"수행 13건"},{"t":"초빙 1명"}],"summary":"선정 1·수행 13건. Soo-Eun Chang(Michigan) 초빙·보스턴대 Master Agreement. 논문 28건(투고목표 대폭 초과). 뇌융합과학연구원 허브, BK 기획 탄탄.","grades":["상","상","상","상"]},{"no":23,"name":"포스트휴먼 공통감각 기반 K-어문학 교육·연구팀","short":"국어국문학과","dept":"국어국문학과","pi":"연남경","cluster":"다-A","series":"인문","exec1":{"p":99.5,"a":7.5},"exec2":{"p":7.5,"a":30},"badges":[{"t":"KCI 중심"},{"t":"석사11·박사2"},{"t":"난징대 특강"},{"t":"초빙 해당없음","na":true}],"summary":"중대형 기반구축 중점(실적 공란). 난징대·반랑대 협력, 국제학술대회 확정. 석사 11·박사 2 배출. 정량성과 2차년 본격화 예정.","grades":["상","중","하","중"]},{"no":24,"name":"AI 시대 언어·서사·이미지 기반 한중 문화교류 연구","short":"중어중문학과","dept":"중어중문학과","pi":"홍석표","cluster":"다-A","series":"인문","exec1":{"p":100,"a":7.5},"exec2":{"p":7.71,"a":30},"badges":[{"t":"논문 6"},{"t":"DB 198억 진행"},{"t":"학연계 4"},{"t":"초빙 해당없음","na":true}],"summary":"훈민정음 DB(198억) 2년차 진행. 논문 6편(CSSCI 1·투고 2). 고려대·경북대 BK 비교. 석사 2 졸업·홍콩교육대 국제발표(7월).","grades":["상","중","중","중"]},{"no":25,"name":"포용사회 실현을 위한 철학적 탐구: 여성·장애·이주민","short":"철학과","dept":"철학과","pi":"이재환","cluster":"다-A","series":"인문","exec1":{"p":100,"a":7.5},"exec2":{"p":15.2,"a":30},"badges":[{"t":"박사3·석사6"},{"t":"국제강연 6","hot":true},{"t":"인사연 신청"},{"t":"초빙 해당없음","na":true}],"summary":"인문사회연구소 신청(심사중). 해외학자 초청강연 6회. 박사 3·석사 6 배출, 대학원생 해외학술대회 3회. 당초 정량목표 미설정.","grades":["상","중","중","중"]},{"no":26,"name":"디지털 냉전: AI, 지정학적 경쟁, 세계질서 재편","short":"정치외교학과","dept":"정치외교학과","pi":"조무형","cluster":"다-A","series":"사회","exec1":{"p":27.6,"a":1.9},"exec2":{"p":33.5,"a":18.5},"badges":[{"t":"SSCI 2"},{"t":"국제대회 3"},{"t":"석사 6"},{"t":"초빙 해당없음","na":true}],"summary":"중대형 실적 없음(향후 신청 계획). Brooks(Dartmouth) 초청·공동연구 논의. SSCI 2(목표 3)·국제대회 1(목표 3). 석사 6(목표 9).","grades":["중","중","하","중"]},{"no":27,"name":"AX시대의 변화선도형 리질리언스 공공인재 양성팀","short":"행정학과","dept":"행정학과","pi":"최유진","cluster":"다-A","series":"사회","exec1":{"p":null,"a":null},"exec2":{"p":null,"a":null},"execNote":"4단계 BK 병행","badges":[{"t":"Q1 5편(250%)","hot":true},{"t":"FWCI 1.44","hot":true},{"t":"QS 51-100","hot":true},{"t":"초빙 해당없음","na":true}],"summary":"4단계 BK 병행. Q1 5편(250%)·Top10% 75%·FWCI 1.44·QS 51-100위 진입. 경쟁대(서강·외대) 대비 FWCI 약 3.2배. 핵심 질적지표 초과.","grades":["상","상","상","상"]},{"no":28,"name":"생성형 AI 시대의 Lifelong·Lifewide 학습설계 전문가 양성","short":"교육공학과","dept":"교육공학과","pi":"소효정","cluster":"다-A","series":"사회","exec1":{"p":100,"a":7.5},"exec2":{"p":11.8,"a":30},"badges":[{"t":"SSCI 4·KCI 11"},{"t":"학술대회 21"},{"t":"수상 5","hot":true},{"t":"초빙 해당없음","na":true}],"summary":"국제(SSCI/SCOPUS) 4·KCI 11(총 15). 학술대회 21건·수상 5건. 스톡홀름대 MOU 추진. 정상 추진.","grades":["상","상","중","상"]},{"no":29,"name":"AI·포용·지속가능성 기반 미래 특수교육 혁신 FleXpert 2.0","short":"특수교육과","dept":"특수교육과","pi":"이영선","cluster":"다-A","series":"사회","exec1":{"p":56.36,"a":7.5},"exec2":{"p":5,"a":30},"badges":[{"t":"KCI 33(연66)","hot":true},{"t":"과제 12억"},{"t":"초빙 2명","hot":true},{"t":"대학원생 85%"}],"summary":"교외과제 7~9건(연 12억). 초빙 2명 추진(Baylor 확정·UT Austin 특강). KCI 33편(연환산 66), 논문 85% 대학원생 참여. 생산성 높음.","grades":["상","상","상","상"]},{"no":30,"name":"기후변화 대응·지속가능 환경관리 다학제 융합 연구","short":"과학교육과","dept":"과학교육과","pi":"정종우","cluster":"다-A","series":"자연","exec1":{"p":71,"a":7.5},"exec2":{"p":26.6,"a":30},"badges":[{"t":"국제논문 2"},{"t":"연구비 3.5억"},{"t":"BK 8명 참여"},{"t":"초빙 해당없음","na":true}],"summary":"생물기후·다도해 선정, 암반생태 미선정. 1인 국제논문 2편(목표 5)·연구비 3.5억(목표 5). NTU MOU·GADRI. 전년대비 증가, 진행중.","grades":["중","중","중","중"]},{"no":31,"name":"AI 대전환 시대와 한국인문학: 도정과 과제","short":"불어불문학과","dept":"불어불문학과","pi":"최요환","cluster":"다-B","series":"인문","exec1":{"p":98.2,"a":3},"exec2":{"p":10.5,"a":7},"badges":[{"t":"HK 신청"},{"t":"DH 워크숍 9"},{"t":"국제공동 추진"},{"t":"초빙 해당없음","na":true}],"summary":"HK '관계인문학-AI 이후'(이화인문과학원 공동) 신청·심사중. 파리낭테르·리옹3·ENS Lyon 국제공동 추진. DH 워크숍 9회. 1차년 기반조성 단계.","grades":["상","중","하","중"]}];
-const CLAB = {"가-A":"대형 / 단일학과(전공)","가-B":"대형 / 융복합","나-A":"중형 / 단일학과(전공)","나-B":"중형 / 융복합","다-A":"소형 / 단일학과(전공)","다-B":"소형 / 융복합"};
+const GROUPS = [{"no":1,"cluster":"가-A","series":"인문","name":"AI 시대의 영어영문학: 인간 너머의 언어, 서사, 퍼포먼스","short":"영어영문학부","dept":"영어영문학부","pi":"황준호","unit":"영어영문학부A","exec1":{"p":78,"a":18},"exec2":{"p":31.9,"a":100},"badges":[{"t":"논문 13건"},{"t":"과제 2건"},{"t":"국제공동 2"},{"t":"초빙 1명"}],"summary":"해외 저명학술지 게재 최우선 목표, 게재 이행률 89.7%. 중견연구 선정·HK인문3.0 신청. Chung-hye Han(Simon Fraser) 초빙 완료, 12월 국제심포지엄 예정.","grades":["상","중","중","중"],"official":"중","onote":"(중) 성과 이행률 89.7 %, HK인문3.0 신청 중, 석학 초빙 완료, 12월 국제심포지엄 예정"},{"no":2,"cluster":"가-A","series":"사회","name":"AI 대전환시대의 디지털 휴머니즘 구현을 위한 혁신적 사회복지 연구","short":"사회복지학과","dept":"사회복지학과","pi":"노충래","unit":"사회복지학과A","exec1":{"p":98,"a":29},"exec2":{"p":23,"a":160},"badges":[{"t":"과제 17건","hot":true},{"t":"초빙 3명"},{"t":"석사17·박사7"},{"t":"초과달성","hot":true}],"summary":"중대형 17건(약 111억) 활발, SOFIA(Horizon Europe) 심사중. 초빙석학 SCI 1인당 6편(1,000%). 거의 전 지표 초과달성.","grades":["상","상","상","상"],"official":"상","onote":"(상) 중대형 5건(67억) 수행·심사, 논문 전 지표 목표 초과, 석학 3명 완료, BK21 전략 수립."},{"no":3,"cluster":"가-A","series":"사회","name":"현명하고 건강한 AI-미디어 역량 강화 연구단","short":"커뮤니케이션·미디어학부","dept":"커뮤니케이션·미디어학부","pi":"임소혜","unit":"커미부A","exec1":{"p":86.1,"a":29},"exec2":{"p":24.2,"a":160},"badges":[{"t":"Scopus 22"},{"t":"국제공동 41%"},{"t":"초빙 2명"},{"t":"공저 3편"}],"summary":"대형과제 기반구축 단계(실적표 공란). 초빙 2명·특강 8회. 국제공동 40.9%(목표 70% 미달), 공저 3편(목표 6편). ECMIC 10월 개최 예정.","grades":["상","중","중","중"],"official":"중","onote":"(중) 국제논문 22편(목표 초과), 중대형 없음, 석학 2명(목표 3명 미달), BK21 TF 출범."},{"no":4,"cluster":"가-A","series":"사회","name":"이화 ONE.BEAD 경영혁신 교육연구단","short":"경영학과","dept":"경영학과","pi":"최승호","unit":"경영학A","exec1":{"p":92,"a":18},"exec2":{"p":7.14,"a":100},"badges":[{"t":"선정 6건(300%)","hot":true},{"t":"FWCI 0.67"},{"t":"석사 30"},{"t":"초빙 1명"}],"summary":"17건 신청·6건 선정(목표 300%). Guedhami(USC) 영입, 3년차 연구비 확보 필요. 국제논문 14편(목표 20, 70%). AACSB 재인증.","grades":["상","중","중","중"],"official":"중","onote":"(중) 중대형 3건(41억) 신청, 논문 14편(목표 미달), 공동연구자 초빙 미비, BK21 신임교수 2명 임용."},{"no":5,"cluster":"가-A","series":"자연","name":"양자물질 우수연구단","short":"물리학과","dept":"물리학과","pi":"김동욱","unit":"물리학과A","exec1":{"p":99.6,"a":72},"exec2":{"p":29.7,"a":400},"badges":[{"t":"FWCI 3.08","hot":true},{"t":"Q1 84.2%"},{"t":"국제공동 63%"},{"t":"특허 3"},{"t":"초빙 1명"}],"summary":"BP+ 선정(135억), 탑티어 플랫폼 미선정. 김지선(Oxford) 초빙·교신 4편. FWCI 3.08(목표 3.20)·CPP 29.9. 정량지표 거의 달성/초과.","grades":["상","상","상","상"],"official":"상","onote":"(상) BP+(135억) 선정, 논문·FWCI 목표 달성, 석학 1명 완료, BK21 전임교원 12인 확충."},{"no":6,"cluster":"가-A","series":"자연","name":"ACT EWHA 화학 인재 교육연구단","short":"화학·나노과학과","dept":"화학·나노과학과","pi":"김동하","unit":"화학나노과학과A","exec1":{"p":99.9,"a":72},"exec2":{"p":26.4,"a":400},"badges":[{"t":"1인 논문 4.2"},{"t":"Q1 91.9%"},{"t":"특허 22","hot":true},{"t":"신청 131억"},{"t":"초빙 4명"}],"summary":"한국연구재단 4건(131억) 전건 심사중. 초빙 4명(NUS·TU Dresden·LMU). 논문·연구비·특허 우수, 인재·공저·QS 일부 미달.","grades":["상","중","상","상"],"official":"상","onote":"(상) 중대형 4건(131억) 신청, 논문·FWCI 소폭 미달, 석학 4명 완료, BK21 TF 출범."},{"no":7,"cluster":"가-A","series":"자연","name":"E-GLOBE 사업단","short":"생명과학과","dept":"생명과학과","pi":"노태영","unit":"생명과학과A","exec1":{"p":99.5,"a":72},"exec2":{"p":18.1,"a":400},"badges":[{"t":"국제논문 13"},{"t":"상위10% 9","hot":true},{"t":"Science 게재","hot":true},{"t":"초빙 2명"}],"summary":"재생연구센터·글로컬랩 등 5건 신청·심사중. 노양균 교수 Science 게재, 상위10% 9편(초과). 질적 성과 우수.","grades":["상","상","상","상"],"official":"상","onote":"(상) 논문 목표 초과(Science·NAR 게재), 중대형 2건(255억) 신청, 석학 2명 완료. BK21 신임교원 2명 충원·QS 생명과학 451~500위 진입."},{"no":8,"cluster":"가-A","series":"공학","name":"기후에너지솔루션 교육연구단","short":"기후·에너지시스템공학과","dept":"기후·에너지시스템공학과","pi":"민배현","unit":"기후에너지시스템공학과A","exec1":{"p":95.6,"a":54},"exec2":{"p":23.2,"a":300},"badges":[{"t":"국제논문 23","hot":true},{"t":"FWCI 1.10"},{"t":"Top10% 54.6%"},{"t":"국제공동 1위","hot":true},{"t":"초빙 3명"}],"summary":"중대형 5건(미선정 다수·심사중). 방문교수 3명 임용. 국제논문 23편(초과), FWCI 1.10(목표 1.70). 공대 국제공동 1위, BK 신규진입 유력.","grades":["상","상","상","상"],"official":"상","onote":"(상) 논문 23편(목표 255% 초과, Nature Geoscience 포함), 중대형 3건(545억) 신청, 석학 3명 완료. BK21 기후에너지환경공학부 신설·예상욱 교수 특채."},{"no":9,"cluster":"가-A","series":"자연","name":"항암 면역 나노메디슨 연구센터","short":"약학과(항암면역)","dept":"약학과","pi":"김광명","unit":"약학A","exec1":{"p":100,"a":72},"exec2":{"p":15.3,"a":400},"badges":[{"t":"1인 논문 7.0"},{"t":"FWCI 4.54","hot":true},{"t":"IF 9.77"},{"t":"국제공동 22%"},{"t":"초빙 2명"}],"summary":"16건 신청·다수 선정. 초빙 2명, 국제공동 11편(사업전 7배). FWCI 4.54(목표 1.8). 정량·질적·국제화 전 영역 목표 상회.","grades":["상","상","상","상"],"official":"상","onote":"(상) FWCI 4.54(목표 252% 초과)·Top10% 대폭 초과, 중대형 없음, 석학 2명(목표 3명 미달). BK21 전임교원 14명 선제 배치."},{"no":10,"cluster":"가-B","series":"인문","name":"텍스트와 이미지의 융합: 미디어 전환 시대 인문학의 새로운 지평","short":"사학(사학+미술사학)","dept":"사학과·미술사학과","pi":"남종국","unit":"사학B","exec1":{"p":94.6,"a":28.8},"exec2":{"p":35.1,"a":160},"badges":[{"t":"단독SCI 5"},{"t":"과제 54.8억"},{"t":"MOU 1"},{"t":"초빙 1명"}],"summary":"인문사회연구소 2건 등 54.8억 수행. Kazin(Georgetown) 채용, Lippit(Harvard) 합의. 단독SCI 5편(목표 11), 저서 0편. 6개월 진행중.","grades":["중","중","중","하"],"official":"중","onote":"(중) 논문 미달(교수 국제 5편·국내 10편, 목표 대폭 미달), 중대형 없음, 석학 1명(목표 2명 미달). BK21 AI 트랙 도입 검토."},{"no":11,"cluster":"가-B","series":"공학","name":"지능형반도체 및 피지컬 AI 기반 스마트팩토리 교육연구단","short":"전자전기공학전공","dept":"전자전기공학전공","pi":"지창현","unit":"전자전기공학전공B","exec1":{"p":100,"a":45},"exec2":{"p":20.6,"a":200},"badges":[{"t":"논문 74"},{"t":"Q1 74.6%"},{"t":"선정 471억","hot":true},{"t":"특허 33"},{"t":"초빙 지연","hot":true}],"summary":"집단 19건(선정 7, 471억)·차세대네트워크AI(252억) 선정. 초빙 1·2순위 무산, 3순위 변경 진행. 논문 74편(목표 89%). 산학 15건.","grades":["상","중","중","중"],"official":"중","onote":"(중) 중대형 2건(351.8억) 선정, Q1 74.6%(목표 초과)·특허 33건, 석학 초빙 미비(진행 중). BK21 AI+X 융합 발표평가 완료."},{"no":12,"cluster":"가-B","series":"공학","name":"AI Agent 기반 지능형 스마트시티 운영·거버넌스 구축","short":"건축도시시스템공학과","dept":"건축도시시스템공학과","pi":"이준성","unit":"건축도시시스템공학과B","exec1":{"p":99.6,"a":45},"exec2":{"p":21.7,"a":250},"badges":[{"t":"국제논문 33"},{"t":"Q1 81.8%"},{"t":"FWCI 1.08"},{"t":"초빙 3명"}],"summary":"중대형 1건(25억) 신청. 초빙 3명(Purdue·Washington·MSU) 완료, 공저 1편(목표 3). 정량 80~90% 견고. 교원창업·특허 5.","grades":["중","중","중","중"],"official":"중","onote":"(중) 논문·FWCI 미달, 중대형 없음, 석학 2명 완료, BK21 편제·정원 조정 신청 완료."},{"no":13,"cluster":"가-B","series":"의학","name":"글로벌 융복합 혈관질환 제어기술 연구단","short":"의학 B1(혈관질환)","dept":"의학과","pi":"송태진","unit":"의학B1","exec1":{"p":84.9,"a":45},"exec2":{"p":13.9,"a":250},"badges":[{"t":"SCI 48"},{"t":"수주 4건(조기)","hot":true},{"t":"특허 6"},{"t":"초빙 1명"}],"summary":"신청 14·수주 4(조기달성). 지선하(연세대) 초빙. SCI 48편(목표 80)·A급↑ 66%(목표 70% 근접). MOU 9+LOI 6.","grades":["상","중","중","중"],"official":"중","onote":"(중) 중대형 3건(299억) 신청, 논문 48편(목표 80편 미달)·인력 크게 미달, 석학 1명 완료."},{"no":14,"cluster":"가-B","series":"의학","name":"기후환경건강융합연구소","short":"의학 B2(기후환경건강)","dept":"의학과","pi":"하은희","unit":"의학B2","exec1":{"p":100,"a":45},"exec2":{"p":13,"a":230},"badges":[{"t":"Lancet 투고"},{"t":"코호트 4개국"},{"t":"초빙 2명"},{"t":"기반구축"}],"summary":"7건 신청(목표 초과), 대부분 미선정/신청. 초빙 2명(미국·덴마크), Lancet Planetary Health 공동리뷰 투고. 논문 산출 전 기반구축.","grades":["중","중","중","중"],"official":"중","onote":"(중) 중대형 1건(75억) 미선정, 논문 미달, 석학 2명 완료, BK21 9인+석학 2인 체제 준비."},{"no":15,"cluster":"가-B","series":"공학","name":"고신뢰 고효율 인공지능 교육연구단","short":"사이버보안학과","dept":"사이버보안학과","pi":"양대헌","unit":"사이버보안학과B","exec1":{"p":81.1,"a":72},"exec2":{"p":19.2,"a":400},"badges":[{"t":"논문 70","hot":true},{"t":"FWCI 1.93"},{"t":"우수 41편"},{"t":"특허 32"},{"t":"초빙 합의"}],"summary":"6건(POCUS 47.5억 등 선정, AI혁신대학원 165억 미선정). Mohaisen(UCF) 합의·NDSS 2026 출판. 국제논문 70편(목표 초과). 산학(Amazon·Apple).","grades":["상","중","중","중"],"official":"중","onote":"(중) 논문 70편(목표 152% 초과), 중대형(165억) 미선정, 석학 초빙 미비(MOU만 체결). 국제공동연구 목표 대폭 미달."},{"no":16,"cluster":"나-A","series":"예능","name":"AI 디지털 기술기반 지속가능한 의류산업 혁신인재양성팀","short":"의류산업학과","dept":"의류산업학과","pi":"윤창상","unit":"의류산업학과A","exec1":{"p":70.5,"a":15},"exec2":{"p":17.3,"a":80},"badges":[{"t":"수주 9건 22억","hot":true},{"t":"Q1 5편(20%)"},{"t":"국제교류 5"},{"t":"초빙 1명"}],"summary":"10건 신청·9건 수주(22.2억). Ellie Jin(NC State) 석좌초빙. Q1 게재 5편(목표 25, 20%), 특허 0건. 연구비·국제공동 우수.","grades":["중","중","중","중"],"official":"중","onote":"(중) 논문 25편(목표 61% 달성)·FWCI 미달, 중대형 없음, 석학 1명 완료."},{"no":17,"cluster":"나-A","series":"공학","name":"글로벌 지속가능 화학공학 교육연구팀","short":"화공신소재공학과","dept":"화공신소재공학과","pi":"김우재","unit":"화공신소재공학과A","exec1":{"p":90.4,"a":43},"exec2":{"p":48.6,"a":240},"badges":[{"t":"논문 28"},{"t":"FWCI 1.44"},{"t":"CPP 14.6"},{"t":"연구비 63.7억","hot":true},{"t":"초빙 2명"}],"summary":"3건 신규수주(17.9억), 2026 총 63.7억. 초빙 2명(UPenn·Harvard). FWCI 1.44·CPP 14.6(초과). AI 자율실험실 구축. 매우 견고.","grades":["상","중","상","상"],"official":"상","onote":"(상) 중대형 1건(51억) 선정, 논문·FWCI 소폭 미달, 공동연구자 2명 완료. BK21 SDL 자율실험실 구축·스타트업 창업."},{"no":18,"cluster":"나-A","series":"공학","name":"인공지능 기반 환경매체별 신종 유해물질 감지 및 통합 대응 교육연구팀","short":"환경공학과","dept":"환경공학과","pi":"윤여민","unit":"환경공학과A","exec1":{"p":99.85,"a":43},"exec2":{"p":18.72,"a":240},"badges":[{"t":"SCI 52","hot":true},{"t":"상위15% 39"},{"t":"FWCI 국내1위","hot":true},{"t":"초빙 1명"}],"summary":"PFAS 등 다수 신청·심사중. Snyder(ES&T Water 편집장) 채용, Q1 5편(Top5% 3). SCI 52편·FWCI 국내 환경과학 1위. 초빙석학 활용 우수.","grades":["상","중","중","중"],"official":"중","onote":"(중) 중대형(78.2억) 미선정, 논문 미달, 석학 1명 완료."},{"no":19,"cluster":"나-A","series":"자연","name":"통합건강을 위한 다중모드 식품영양 연구사업단","short":"식품영양학과","dept":"식품영양학과","pi":"박윤정","unit":"식품영양학과A","exec1":{"p":99.9,"a":45},"exec2":{"p":8.7,"a":180},"badges":[{"t":"SCI(E) 26"},{"t":"상위10% 120%","hot":true},{"t":"1인 6.5억","hot":true},{"t":"초빙 3명"}],"summary":"3건(1수주), 1인 수주 6.5억(목표 초과). 초빙 3명. 상위10% 9편(120%)·국제공동 5건(초과). FWCI 0.45(목표 1.2). 초과달성.","grades":["상","중","중","중"],"official":"중","onote":"(중) 논문 목표 달성·Top10% 초과, 중대형 없음, 석학 3명 완료, 인력양성 미달."},{"no":20,"cluster":"나-A","series":"의학","name":"인간중심 AI 정밀간호 리더 양성 교육연구단","short":"간호학부","dept":"간호학부","pi":"강윤희","unit":"간호학부A","exec1":{"p":100,"a":33},"exec2":{"p":35.15,"a":180},"badges":[{"t":"FWCI 3.11","hot":true},{"t":"국제논문 28"},{"t":"석사47·박사14"},{"t":"초빙 2명"}],"summary":"21건(약 200억) 진행/신청. 초빙 2명(Sydney). FWCI 3.11(초과)·상위10% 9편. 공저 0건, 당초목표 일부 미설정. 양성 규모 큼.","grades":["상","중","중","중"],"official":"중","onote":"(중) FWCI 3.11(목표 200% 초과), 중대형(56억) 미선정, 석학 2명 완료. BK21 AI 헬스케어 트랙 기획."},{"no":21,"cluster":"나-B","series":"자연","name":"글로벌 AI 기반 혁신신약개발 연구단","short":"약학과 B(신약개발)","dept":"약학과","pi":"강수성","unit":"약학과B","exec1":{"p":85.1,"a":27},"exec2":{"p":23.9,"a":150},"badges":[{"t":"국제논문 20"},{"t":"FWCI 0.74"},{"t":"국제교류 22건"},{"t":"선정 12.6억"},{"t":"초빙 2명"}],"summary":"멀티에이전트 AI신약(177억) 미선정, 해양나노머신(12.6억) 선정. 초빙 2명·오사카대 MOU. 국제논문 20편(목표 63), FWCI 0.74. 진행중.","grades":["상","하","중","중"],"official":"중","onote":"(중) 논문 20편(목표 32% 달성)·FWCI 미달, 중대형 2건(297억) 신청, 석학 2명 완료."},{"no":22,"cluster":"나-B","series":"자연","name":"이화 브리지(Brain Research for Integrated Discovery and Global Excellence) 사업단","short":"뇌·인지과학","dept":"뇌·인지과학부","pi":"류인균","unit":"뇌인지과학B","exec1":{"p":99.74,"a":33},"exec2":{"p":40.01,"a":180},"badges":[{"t":"논문 28(SCI18)"},{"t":"국제공동 3"},{"t":"석학SCI 5","hot":true},{"t":"수행 13건"},{"t":"초빙 1명"}],"summary":"선정 1·수행 13건. Soo-Eun Chang(Michigan) 초빙·보스턴대 Master Agreement. 논문 28건(투고목표 대폭 초과). 뇌융합과학연구원 허브, BK 기획 탄탄.","grades":["상","상","상","상"],"official":"상","onote":"(상) 중대형 1건(135억) 선정, 논문 성과, 석학 1명 완료, BK21 초융합 로드맵 수립."},{"no":23,"cluster":"다-A","series":"인문","name":"포스트휴먼 공통감각(Sensus Communis) 기반 K-어문학 교육·연구팀","short":"국어국문학과","dept":"국어국문학과","pi":"연남경","unit":"국어국문학과A","exec1":{"p":99.5,"a":7.5},"exec2":{"p":7.5,"a":30},"badges":[{"t":"KCI 중심"},{"t":"석사11·박사2"},{"t":"난징대 특강"},{"t":"초빙 해당없음","na":true}],"summary":"중대형 기반구축 중점(실적 공란). 난징대·반랑대 협력, 국제학술대회 확정. 석사 11·박사 2 배출. 정량성과 2차년 본격화 예정.","grades":["상","중","하","중"],"official":"중","onote":"(중) 논문 게재 추진 중, 중대형 없음, BK21 전략 수립·경쟁대학 분석 완료."},{"no":24,"cluster":"다-A","series":"인문","name":"AI 시대 언어·서사·이미지에 기반한 한중 문화 교류 연구","short":"중어중문학과","dept":"중어중문학과","pi":"홍석표","unit":"중어중문학과A","exec1":{"p":100,"a":7.5},"exec2":{"p":7.71,"a":30},"badges":[{"t":"논문 6"},{"t":"DB 198억 진행"},{"t":"학연계 4"},{"t":"초빙 해당없음","na":true}],"summary":"훈민정음 DB(198억) 2년차 진행. 논문 6편(CSSCI 1·투고 2). 고려대·경북대 BK 비교. 석사 2 졸업·홍콩교육대 국제발표(7월).","grades":["중","하","하","하"],"official":"하","onote":"(하) 국제논문 1편(목표 미달), 중대형 없음, 인력양성 소수."},{"no":25,"cluster":"다-A","series":"인문","name":"철학과","short":"철학과","dept":"철학과","pi":"이재환","unit":"철학과A","exec1":{"p":100,"a":7.5},"exec2":{"p":15.2,"a":30},"badges":[{"t":"박사3·석사6"},{"t":"국제강연 6","hot":true},{"t":"인사연 신청"},{"t":"초빙 해당없음","na":true}],"summary":"인문사회연구소 신청(심사중). 해외학자 초청강연 6회. 박사 3·석사 6 배출, 대학원생 해외학술대회 3회. 당초 정량목표 미설정.","grades":["상","중","중","중"],"official":"중","onote":"(중) 국제논문 1편, 중대형(15.6억) 심사 중, 해외 석학 강연 6회."},{"no":26,"cluster":"다-A","series":"사회","name":"디지털 냉전: AI, 지정학적 경쟁, 그리고 세계질서의 재편","short":"정치외교학과","dept":"정치외교학과","pi":"조무형","unit":"정치외교학과A","exec1":{"p":27.6,"a":1.9},"exec2":{"p":33.5,"a":18.5},"badges":[{"t":"SSCI 2"},{"t":"국제대회 3"},{"t":"석사 6"},{"t":"초빙 해당없음","na":true}],"summary":"중대형 실적 없음(향후 신청 계획). Brooks(Dartmouth) 초청·공동연구 논의. SSCI 2(목표 3)·국제대회 1(목표 3). 석사 6(목표 9).","grades":["중","중","하","하"],"official":"하","onote":"(하) 국제논문 2편(목표 미달), 중대형 없음, 인력양성 미달."},{"no":27,"cluster":"다-A","series":"사회","name":"AX시대의 변화선도형 리질리언스 공공인재양성팀","short":"행정학과","dept":"행정학과","pi":"최유진","unit":"행정학과A","exec1":{"p":99.6,"a":7.5},"exec2":{"p":21.7,"a":30},"badges":[{"t":"Q1 5편(250%)","hot":true},{"t":"FWCI 1.44","hot":true},{"t":"QS 51-100","hot":true},{"t":"초빙 해당없음","na":true}],"summary":"4단계 BK 병행. Q1 5편(250%)·Top10% 75%·FWCI 1.44·QS 51-100위 진입. 경쟁대(서강·외대) 대비 FWCI 약 3.2배. 핵심 질적지표 초과.","grades":["상","상","상","상"],"official":"상","onote":"(상) 논문 5편(목표 250% 초과)·FWCI·Top10% 모두 초과, 중대형 없음. BK21 비전 수립·신임교수 임용 예정."},{"no":28,"cluster":"다-A","series":"사회","name":"생성형 AI 시대의 Lifelong·Lifewide 학습설계 전문가 양성","short":"교육공학과","dept":"교육공학과","pi":"소효정","unit":"교육공학과A","exec1":{"p":100,"a":7.5},"exec2":{"p":11.8,"a":30},"badges":[{"t":"SSCI 4·KCI 11"},{"t":"학술대회 21"},{"t":"수상 5","hot":true},{"t":"초빙 해당없음","na":true}],"summary":"국제(SSCI/SCOPUS) 4·KCI 11(총 15). 학술대회 21건·수상 5건. 스톡홀름대 MOU 추진. 정상 추진.","grades":["상","상","중","상"],"official":"상","onote":"(상) 국제논문 4편, 중대형(6.6억) 심사 중, BK21 Lifelong·Lifewide 전략 수립."},{"no":29,"cluster":"다-A","series":"사회","name":"AI·포용·지속가능성을 바탕으로, 미래 특수교육의 혁신을 이끄는 FleXpert 2.0","short":"특수교육과","dept":"특수교육과","pi":"이영선","unit":"특수교육과A","exec1":{"p":56.36,"a":7.5},"exec2":{"p":5,"a":30},"badges":[{"t":"KCI 33(연66)","hot":true},{"t":"과제 12억"},{"t":"초빙 2명","hot":true},{"t":"대학원생 85%"}],"summary":"교외과제 7~9건(연 12억). 초빙 2명 추진(Baylor 확정·UT Austin 특강). KCI 33편(연환산 66), 논문 85% 대학원생 참여. 생산성 높음.","grades":["상","상","상","상"],"official":"상","onote":"(상) 국내논문 33편(목표 550% 초과), 중대형 없음, 공동연구자 2명 완료."},{"no":30,"cluster":"다-A","series":"자연","name":"기후변화 대응 및 지속가능한 환경 관리를 위한 다학제 융합 연구","short":"과학교육과","dept":"과학교육과","pi":"정종우","unit":"과학교육과A","exec1":{"p":71,"a":7.5},"exec2":{"p":26.6,"a":30},"badges":[{"t":"국제논문 2"},{"t":"연구비 3.5억"},{"t":"BK 8명 참여"},{"t":"초빙 해당없음","na":true}],"summary":"생물기후·다도해 선정, 암반생태 미선정. 1인 국제논문 2편(목표 5)·연구비 3.5억(목표 5). NTU MOU·GADRI. 전년대비 증가, 진행중.","grades":["중","중","하","중"],"official":"중","onote":"(중) 논문 목표 40% 달성, 중대형(10억) 미선정, 연구성과 전반 미달."},{"no":31,"cluster":"다-B","series":"인문","name":"AI 대전환 시대와 한국인문학 : 도정과 과제","short":"불어불문학과","dept":"불어불문학과","pi":"최요환","unit":"불어불문학과B","exec1":{"p":98.2,"a":3},"exec2":{"p":10.5,"a":7},"badges":[{"t":"HK 신청"},{"t":"DH 워크숍 9"},{"t":"국제공동 추진"},{"t":"초빙 해당없음","na":true}],"summary":"HK '관계인문학-AI 이후'(이화인문과학원 공동) 신청·심사중. 파리낭테르·리옹3·ENS Lyon 국제공동 추진. DH 워크숍 9회. 1차년 기반조성 단계.","grades":["중","하","하","하"],"official":"하","onote":"(하) 현 연구성과 없음, HK인문한국3.0(48억) 심사 중. BK21 AI/포스트휴먼과정 신설 추진."}];
+const CLAB = {"가-A":"대형·단일학과","가-B":"대형·융복합","나-A":"중형·단일학과","나-B":"중형·융복합","다-A":"소형·단일학과","다-B":"소형·융복합"};
 const ORDER = ["가-A","가-B","나-A","나-B","다-A","다-B"];
 const ITEMS = ["① 목표 부합도","② 목표대비 달성","③ 역량·수주·국제화","④ BK21 경쟁력"];
 const GMAP={"상":3,"중":2,"하":1};
-const KEY="egep_eval_v1";
+const KEY="egep_eval_v2";
 let store={}, meta={};
-try{ store = JSON.parse(localStorage.getItem(KEY)||"{}"); meta = JSON.parse(localStorage.getItem(KEY+"_meta")||"{}"); }catch(e){ store={}; meta={}; }
-let activeCluster="ALL", activeSeries="ALL", q="";
-
+try{ store=JSON.parse(localStorage.getItem(KEY)||"{}"); meta=JSON.parse(localStorage.getItem(KEY+"_meta")||"{}"); }catch(e){ store={}; meta={}; }
+let activeCluster="ALL", q="";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 function saveMeta(){meta.name=document.getElementById("evname").value;try{localStorage.setItem(KEY+"_meta",JSON.stringify(meta));}catch(e){}}
-
-function overallOf(arr){
-  if(!arr || arr.filter(Boolean).length<4) return null;
-  const a=arr.reduce((s,g)=>s+GMAP[g],0)/4;
-  return a>=2.5?"상":(a>=1.75?"중":"하");
-}
+function overallOf(arr){if(!arr||arr.filter(Boolean).length<4)return null;const a=arr.reduce((s,g)=>s+GMAP[g],0)/4;return a>=2.5?"상":(a>=1.75?"중":"하");}
 function gcls(g){return g==="상"?"s":g==="중"?"j":"h";}
+function colorForType(t){return t.startsWith("가")?"#00664F":t.startsWith("나")?"#3FA9A0":"#9CC9C4";}
 
-/* ---------- overview ---------- */
-function colorForType(t){return t.startsWith("가")?"#00847D":t.startsWith("나")?"#3FA9A0":"#9CC9C4";}
 function renderOverview(){
-  // type distribution
   const byT={}; ORDER.forEach(c=>byT[c]=0); GROUPS.forEach(g=>byT[g.cluster]++);
   const maxT=Math.max(...Object.values(byT));
   document.getElementById("dist-type").innerHTML=ORDER.map(c=>{
     const v=byT[c]; const w=v/maxT*100;
-    return `<div class="bar-row"><div class="lab">${c}</div><div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${colorForType(c)}"></div></div><div class="v">${v}</div></div>`;
+    return `<div class="bar-row"><div class="lab">${c}</div><div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${colorForType(c)}"></div></div><div class="v" style="color:var(--ink)">${v}</div></div>`;
   }).join("");
-  // series distribution
-  const byS={}; GROUPS.forEach(g=>byS[g.series]=(byS[g.series]||0)+1);
-  const sk=Object.keys(byS).sort((a,b)=>byS[b]-byS[a]); const maxS=Math.max(...Object.values(byS));
-  document.getElementById("dist-series").innerHTML=sk.map(s=>{
-    const v=byS[s]; const w=v/maxS*100;
-    return `<div class="bar-row"><div class="lab">${s}</div><div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#00847D"></div></div><div class="v">${v}</div></div>`;
+  // cluster grade stacked
+  const cols={"상":"#00664F","중":"#B9B9B9","하":"#F0673C"};
+  document.getElementById("dist-cluster").innerHTML=ORDER.map(c=>{
+    const gs=GROUPS.filter(g=>g.cluster===c); const n=gs.length;
+    const cnt={"상":0,"중":0,"하":0}; gs.forEach(g=>cnt[g.official]++);
+    const seg=["상","중","하"].map(k=>cnt[k]>0?`<div style="width:${cnt[k]/n*100}%;background:${cols[k]};height:100%"></div>`:"").join("");
+    return `<div class="bar-row"><div class="lab">${c}</div><div class="bar-track">${seg}</div><div class="v" style="color:var(--ink);width:74px;font-size:11px">${cnt["상"]}·${cnt["중"]}·${cnt["하"]}</div></div>`;
   }).join("");
-  // donut of 연구기획팀 1차 종합
-  const cnt={"상":0,"중":0,"하":0};
-  GROUPS.forEach(g=>{const o=overallOf(g.grades); if(o)cnt[o]++;});
+  // donut official
+  const cnt={"상":0,"중":0,"하":0}; GROUPS.forEach(g=>cnt[g.official]++);
   document.getElementById("kpi-sang").textContent=cnt["상"];
-  const total=cnt["상"]+cnt["중"]+cnt["하"];
-  const cols={"상":"#00847D","중":"#C9A227","하":"#F0673C"};
-  let acc=0; const segs=["상","중","하"].map(k=>{const frac=cnt[k]/total; const s=acc; acc+=frac; return {k,frac,s};});
-  const R=52,C=60,SW=20;
-  let circ=2*Math.PI*R;
-  const rings=segs.map(s=>{
-    const dash=s.frac*circ;
-    const off=-s.s*circ;
-    return `<circle r="${R}" cx="${C}" cy="${C}" fill="none" stroke="${cols[s.k]}" stroke-width="${SW}" stroke-dasharray="${dash} ${circ-dash}" stroke-dashoffset="${off}" transform="rotate(-90 ${C} ${C})"></circle>`;
+  document.getElementById("kpi-jung").textContent=cnt["중"];
+  document.getElementById("kpi-ha").textContent=cnt["하"];
+  const total=31; let acc=0; const circ=2*Math.PI*52;
+  const rings=["상","중","하"].map(k=>{
+    const frac=cnt[k]/total; const dash=frac*circ; const off=-acc*circ; acc+=frac;
+    return `<circle r="52" cx="60" cy="60" fill="none" stroke="${cols[k]}" stroke-width="20" stroke-dasharray="${dash} ${circ-dash}" stroke-dashoffset="${off}" transform="rotate(-90 60 60)"></circle>`;
   }).join("");
-  document.getElementById("donut").innerHTML=`<svg width="120" height="120" viewBox="0 0 120 120">${rings}<text x="60" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#006A64">${total}</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="#7A8784">개 그룹</text></svg>`;
+  document.getElementById("donut").innerHTML=`<svg width="120" height="120" viewBox="0 0 120 120">${rings}<text x="60" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="#004C3B">31</text><text x="60" y="74" text-anchor="middle" font-size="10" fill="#7A8784">개 그룹</text></svg>`;
   document.getElementById("donut-leg").innerHTML=["상","중","하"].map(k=>`<div><span class="dot" style="background:${cols[k]}"></span> 종합 '${k}' · <b>${cnt[k]}</b>개</div>`).join("");
 }
-
-/* ---------- filters ---------- */
 function renderFilters(){
   const chips=[`<div class="chip ${activeCluster==='ALL'?'on':''}" onclick="setCluster('ALL')">전체 군집</div>`]
     .concat(ORDER.map(c=>`<div class="chip ${activeCluster===c?'on':''}" onclick="setCluster('${c}')">${c}</div>`));
@@ -234,22 +195,17 @@ function renderFilters(){
 }
 function setCluster(c){activeCluster=c;renderFilters();renderClusters();}
 function setSearch(v){q=v;renderClusters();}
-
-/* ---------- cards ---------- */
-function progFill(p){ if(p===null) return "#B9B9B9"; return p>=80?"#00847D":p>=40?"#3FA9A0":"#F0673C"; }
+function progFill(p){ if(p===null) return "#B9B9B9"; return p>=80?"#00664F":p>=40?"#3FA9A0":"#F0673C"; }
 function card(g){
-  const ov1=overallOf(g.grades);
   const cur=store[g.no]||{};
   const ovUser=overallOf([cur.g0,cur.g1,cur.g2,cur.g3]);
   const done=ovUser!==null;
   const badges=g.badges.map(b=>`<span class="bd ${b.hot?'hot':''}${b.na?' na':''}">${b.t}</span>`).join("");
-  const e1=g.exec1, e2=g.exec2;
   const pgRow=(yl,e)=>{ if(!e||e.p===null) return `<div class="pg"><div class="yl">${yl}</div><div class="tk"><div class="fi" style="width:0%"></div></div><div class="pv" style="color:#B9B9B9">미상</div></div>`;
     return `<div class="pg"><div class="yl">${yl}</div><div class="tk"><div class="fi" style="width:${e.p}%;background:${progFill(e.p)}"></div></div><div class="pv">${e.p}% · ${e.a}백만</div></div>`; };
   const evalRows=ITEMS.map((it,i)=>{
-    const sel=cur["g"+i]||"";
-    const ref=g.grades[i];
-    return `<div class="erow"><div class="il">${it}<span class="ref">(연구기획팀:${ref})</span></div>
+    const sel=cur["g"+i]||""; const ref=g.grades[i];
+    return `<div class="erow"><div class="il">${it}<span class="ref">(점검:${ref})</span></div>
       <div class="seg">
         <button class="s ${sel==='상'?'on':''}" onclick="pick(${g.no},${i},'상')">상</button>
         <button class="j ${sel==='중'?'on':''}" onclick="pick(${g.no},${i},'중')">중</button>
@@ -257,21 +213,23 @@ function card(g){
       </div></div>`;
   }).join("");
   const ovBox = ovUser? `<span class="gbig ${gcls(ovUser)}">${ovUser}</span>`
-                      : `<span class="gbig none">미선택 (연구기획팀 1차: ${ov1||'-'})</span>`;
+                      : `<span class="gbig none">미선택 (점검 종합: ${g.official})</span>`;
   const yr=cur.yr||"";
-  return `<div class="card" data-series="${g.series}" data-cl="${g.cluster}" data-q="${(g.short+g.pi+g.name).toLowerCase()}">
+  const ctop = g.cluster.startsWith("가")?"":(g.cluster.startsWith("나")?"cb":"ch");
+  return `<div class="card ${g.official==='하'?'ch':(g.official==='중'?'cb':'')}" data-q="${(g.short+g.pi+g.name).toLowerCase()}">
     <div class="top">
-      <div class="tagline"><span class="tg">${g.cluster.split('-')[0]}형</span><span class="tg tr">트랙 ${g.cluster.split('-')[1]}</span><span class="tg tr">${g.series}</span><span class="tg no">#${g.no}</span></div>
-      <h4>${g.name}</h4>
+      <div class="tagline"><span class="tg">${g.cluster.split('-')[0]}형</span><span class="tg tr">트랙 ${g.cluster.split('-')[1]}</span><span class="tg tr">${g.series}</span><span class="tg gv ${gcls(g.official)}">점검 ${g.official}</span></div>
+      <h4>${g.short} <span style="font-size:11px;color:var(--muted)">#${g.no}</span></h4>
       <div class="meta">${g.dept} · 책임 ${g.pi}</div>
     </div>
     <div class="badges">${badges}</div>
-    <div class="prog">${pgRow("1차년도",e1)}${pgRow("2차년도",e2)}${g.execNote?'<div class="meta" style="padding-left:2px">※ '+g.execNote+'</div>':''}</div>
+    <div class="prog">${pgRow("1차년도",g.exec1)}${pgRow("2차년도",g.exec2)}${g.execNote?'<div class="meta" style="padding-left:2px">※ '+g.execNote+'</div>':''}</div>
+    <div class="opinion ${gcls(g.official)==='h'?'h':''}"><b>점검 종합의견 [${g.official}]</b> ${g.onote.replace(/^\([상중하]\)\s*/,'')}</div>
     <div class="summary">${g.summary}</div>
     <div class="eval">
-      <div class="et"><b>평가 입력 (상·중·하)</b><span class="status ${done?'done':'todo'}" id="st-${g.no}">${done?'완료':'미완료'}</span></div>
+      <div class="et"><b>평가 입력 (상·중·하)</b><span class="status ${done?'done':'todo'}">${done?'완료':'미완료'}</span></div>
       ${evalRows}
-      <div class="overall"><span class="lab">종합등급 (자동)</span><span id="ov-${g.no}">${ovBox}</span></div>
+      <div class="overall"><span class="lab">종합등급 (자동)</span><span>${ovBox}</span></div>
       <div class="yrsel"><span>차년도 지원의견</span>
         <select onchange="pickYr(${g.no},this.value)">
           <option value="">선택</option>
@@ -284,89 +242,47 @@ function card(g){
     </div>
   </div>`;
 }
-
 function renderClusters(){
-  const root=document.getElementById("clusters");
-  let html="";
+  const root=document.getElementById("clusters"); let html="";
+  const cols={"상":"s","중":"j","하":"h"};
   ORDER.forEach(cl=>{
     if(activeCluster!=="ALL" && activeCluster!==cl) return;
     let gs=GROUPS.filter(g=>g.cluster===cl);
     if(q){const lq=q.toLowerCase(); gs=gs.filter(g=>(g.short+g.pi+g.name).toLowerCase().includes(lq));}
     if(gs.length===0) return;
-    html+=`<div class="cl-head"><span class="cl-badge">${cl.split('-')[0]}형 · 트랙 ${cl.split('-')[1]}</span><span class="desc">${CLAB[cl]}</span><span class="cnt">${gs.length}개 그룹</span></div>`;
+    const cnt={"상":0,"중":0,"하":0}; GROUPS.filter(g=>g.cluster===cl).forEach(g=>cnt[g.official]++);
+    const sum=`<span class="gs s">상 ${cnt["상"]}</span><span class="gs j">중 ${cnt["중"]}</span><span class="gs h">하 ${cnt["하"]}</span>`;
+    html+=`<div class="cl-head"><span class="cl-badge">${cl.split('-')[0]}형 · 트랙 ${cl.split('-')[1]}</span><span class="desc">${CLAB[cl]}</span><span class="grade-sum">종합 ${sum}</span></div>`;
     html+=`<div class="grid">${gs.map(card).join("")}</div>`;
   });
   root.innerHTML=html||'<div class="note">검색 결과가 없습니다.</div>';
   updateDone();
 }
-
-/* ---------- interactions ---------- */
-function pick(no,i,v){
-  store[no]=store[no]||{};
-  if(store[no]["g"+i]===v) delete store[no]["g"+i]; else store[no]["g"+i]=v;
-  save();
-  // update just this card's segments + overall + status
-  refreshCard(no);
-  updateDone();
-}
+function pick(no,i,v){store[no]=store[no]||{};if(store[no]["g"+i]===v)delete store[no]["g"+i];else store[no]["g"+i]=v;save();refreshCard(no);updateDone();}
 function pickYr(no,v){store[no]=store[no]||{};store[no].yr=v;save();}
-function refreshCard(no){
-  const g=GROUPS.find(x=>x.no===no); const cur=store[no]||{};
-  // re-render the single card in place
-  const cards=document.querySelectorAll('.card');
-  cards.forEach(c=>{
-    if(c.querySelector('.tg.no') && c.querySelector('.tg.no').textContent==='#'+no){
-      c.outerHTML=card(g);
-    }
-  });
-}
-function updateDone(){
-  let d=0; GROUPS.forEach(g=>{const c=store[g.no]||{}; if(overallOf([c.g0,c.g1,c.g2,c.g3])!==null)d++;});
-  document.getElementById("kpi-done").innerHTML=d+'<span style="font-size:16px;color:var(--muted)">/31</span>';
-}
-
-function prefill(){
-  if(!confirm("연구기획팀 1차 의견을 모든 카드의 평가 입력값으로 채웁니다. 기존 입력은 덮어쓰여집니다. 진행할까요?")) return;
-  GROUPS.forEach(g=>{store[g.no]=store[g.no]||{}; g.grades.forEach((gr,i)=>store[g.no]["g"+i]=gr);});
-  save(); renderClusters();
-}
-function resetAll(){
-  if(!confirm("모든 위원 평가 입력을 삭제하고 초기화합니다. 진행할까요?")) return;
-  store={}; save(); renderClusters();
-}
-
-/* ---------- CSV ---------- */
+function refreshCard(no){const g=GROUPS.find(x=>x.no===no);document.querySelectorAll('.card').forEach(c=>{const h=c.querySelector('h4 span');if(h&&h.textContent==='#'+no)c.outerHTML=card(g);});}
+function updateDone(){let d=0;GROUPS.forEach(g=>{const c=store[g.no]||{};if(overallOf([c.g0,c.g1,c.g2,c.g3])!==null)d++;});}
+function prefill(){if(!confirm("연구기획팀 점검 결과(세부 4항목)를 모든 카드의 평가 입력값으로 채웁니다. 기존 입력은 덮어쓰여집니다. 진행할까요?"))return;GROUPS.forEach(g=>{store[g.no]=store[g.no]||{};g.grades.forEach((gr,i)=>store[g.no]["g"+i]=gr);});save();renderClusters();}
+function resetAll(){if(!confirm("모든 위원 평가 입력을 삭제하고 초기화합니다. 진행할까요?"))return;store={};save();renderClusters();}
 function exportCSV(){
   const name=(document.getElementById("evname").value||"").trim();
   const now=new Date(); const ts=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
-  const head=["No","유형-트랙","계열","신청단위","연구책임자",
-    "①목표부합도","②목표대비달성","③역량·수주·국제화","④BK21경쟁력","위원 종합등급",
-    "연구기획팀 1차 종합","차년도 지원의견","평가위원","제출일시"];
+  const head=["No","유형-트랙","계열","신청단위","연구책임자","①목표부합도","②목표대비달성","③역량·수주·국제화","④BK21경쟁력","위원 종합등급","점검결과 종합","차년도 지원의견","평가위원","제출일시"];
   const rows=[head];
   ORDER.forEach(cl=>GROUPS.filter(g=>g.cluster===cl).forEach(g=>{
-    const c=store[g.no]||{};
-    const ov=overallOf([c.g0,c.g1,c.g2,c.g3])||"";
-    const ov1=overallOf(g.grades)||"";
-    rows.push([g.no,g.cluster,g.series,g.short,g.pi,
-      c.g0||"",c.g1||"",c.g2||"",c.g3||"",ov,ov1,c.yr||"",name,ts]);
+    const c=store[g.no]||{}; const ov=overallOf([c.g0,c.g1,c.g2,c.g3])||"";
+    rows.push([g.no,g.cluster,g.series,g.short,g.pi,c.g0||"",c.g1||"",c.g2||"",c.g3||"",ov,g.official,c.yr||"",name,ts]);
   }));
   const csv=rows.map(r=>r.map(x=>{const s=String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}).join(",")).join("\r\n");
   const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="EGEP_평가표_"+(name||"위원")+"_"+ts.replace(/[: ]/g,"-")+".csv";
-  a.click();
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="EGEP_평가표_"+(name||"위원")+"_"+ts.replace(/[: ]/g,"-")+".csv";a.click();
 }
-
-/* ---------- tabs ---------- */
 function switchTab(t){
   document.getElementById("tab-dash").classList.toggle("on",t==="dash");
   document.getElementById("tab-eval").classList.toggle("on",t==="eval");
   document.getElementById("view-dash").classList.toggle("hide",t!=="dash");
-  // eval note only prominent in eval tab; clusters always visible
 }
-
-/* ---------- init ---------- */
 document.getElementById("evname").value=meta.name||"";
 renderOverview(); renderFilters(); renderClusters();
 </script>
